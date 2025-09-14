@@ -1,0 +1,176 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    width: 50%;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    color: #22068f;
+    font-weight: 800;
+    font-size: 48px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.card input {
+    flex: 1;
+    height: 55px;
+    border-radius: 30px;
+    outline: none;
+    border: none;
+    padding: 0 20px;
+    font-size: 18px;
+    background-color: #f2f2f2;
+    transition: 0.3s ease;
+}
+
+.card input:focus {
+    box-shadow: 0 0 8px rgba(34, 6, 143, 0.6);
+    background-color: #fff;
+}
+
+button {
+    height: 55px;
+    padding: 0 25px;
+    border-radius: 30px;
+    outline: none;
+    border: none;
+    background: linear-gradient(135deg, #e48c07, #ff9f1c);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #0e017f, #2a2a9d);
+    transform: scale(0.95);
+}
+
+.tasks {
+    width: 100%;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tasks ul {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.tasks ul li {
+    list-style: none;
+    font-size: 20px;
+    color: #06135b;
+    font-family: cursive;
+    
+    margin: 8px 0;
+    padding: 12px 50px 12px 50px;
+    border-radius: 15px;
+    position: relative;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tasks ul li:hover {
+    background-color: #b1aeae;
+    color: white;
+    cursor: pointer;
+}
+
+.tasks ul li.checked {
+    text-decoration: line-through;
+    color: gray;
+    background-color: rgba(180, 180, 180, 0.5);
+}
+
+.tasks ul li::before {
+    content: "";
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background-image: url("unchecked.png");
+    background-size: cover;
+    background-position: center;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.tasks ul li.checked::before {
+    background-image: url("checked.png");
+}
+
+/* Delete (X) button */
+li span {
+    background-color: #fff;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    font-size: 18px;
+    color: #333;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    right: 0;
+    position: absolute; margin: 5px;
+}
+
+li span:hover {
+    background-color: #ff4d4d;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
